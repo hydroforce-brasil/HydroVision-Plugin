@@ -33,14 +33,14 @@ processo lendo sua descrição e seu schema antes de chamar.
 
 | Necessidade | Caminho preferido |
 |---|---|
-| Selecionar cadastros ou registros | `query_data` com o dataset apropriado: empresas, setores, loggers, usuários, pontos, vazamentos, indicadores ou investigações. Peça só os campos necessários. |
+| Selecionar cadastros ou registros | `query_data` com o dataset apropriado: empresas, setores, loggers, usuários, pontos, vazamentos, indicadores, investigações ou reinícios anormais. Peça só os campos necessários. |
 | Totais, médias e agrupamentos de vazamentos | `query_data` com `mode=aggregate`; use métricas do backend para a população completa. Denominadores e erros comuns em [statistics.md](statistics.md). |
 | Contar registros de qualquer dataset | `query_data` com os filtros e `limit=1`; a contagem exata é `page.total`, sem percorrer páginas. |
 | Loggers ou investigações por grupo | `query_data` com `mode=aggregate`, `metrics=[count]` e `group_by` (status, setor, modelo, firmware; em investigações, status, modo de criação e mês). |
 | Comparar períodos, setores ou empresas | `compare_metrics` para métricas de vazamentos; para outros dados, consulte recortes equivalentes e explicite o cálculo adicional. |
 | Priorizar reparos e investigar um caso | `repair_backlog` com critério explícito e `leak_detail` para aprofundar. Prioridade é uma recomendação, não uma ordem de serviço executada. |
 | Panorama gerencial ou de um setor | `dashboard_management`, `dashboard_volume_series` e `sector_summary`; confira o recorte de cada bloco antes de combinar números. |
-| Parque de loggers e diagnóstico | `logger_fleet_dashboard` para o conjunto; `query_data` em `logger_performance` para selecionar aparelhos; `logger_performance_detail`, `logger_health` e `logger_battery_curve` para aprofundar. |
+| Parque de loggers e diagnóstico | `logger_fleet_dashboard` para o conjunto; `query_data` em `logger_performance` para selecionar aparelhos; `logger_performance_detail`, `logger_health` e `logger_battery_curve` para aprofundar; `query_data` em `boot_reports` (só admin interno) para reinícios anormais, cruzando pelo `logger_id`. |
 | Atualização e qualidade dos dados | `data_freshness` para captura, chegada e cálculo; `telemetry_quality` para observação, valores ausentes/inválidos e atrasos. |
 | Localização e recorrência espacial | `leak_hotspots_timeline` para os quadros e `leak_hotspots_summary` para o intervalo. |
 | Trabalho de campo | `query_data` em `investigations`, `investigation_detail` e `field_sessions_live`, conforme busca, detalhe ou sessões em andamento. |

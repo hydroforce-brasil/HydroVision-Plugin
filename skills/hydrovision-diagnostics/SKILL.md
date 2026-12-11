@@ -1,6 +1,6 @@
 ---
 name: hydrovision-diagnostics
-description: Diagnosticar frota e loggers HydroVision com saúde funcional, bateria, desempenho e qualidade da telemetria, distinguindo falha operacional de ausência ou atraso dos dados.
+description: Diagnosticar frota e loggers HydroVision com saúde funcional, bateria, reinícios, desempenho e qualidade da telemetria, distinguindo falha operacional de ausência ou atraso dos dados.
 ---
 
 # Diagnóstico de loggers
@@ -10,8 +10,8 @@ Use a conexão MCP HydroVision autenticada, somente leitura. Confirme empresa co
 Nunca escolha silenciosamente entre candidatos ambíguos.
 
 Antes de consultar, decida três coisas: se a pergunta é sobre um aparelho ou sobre a
-frota, qual dimensão interessa (comunicação, bateria, áudio, pressão, testes) e em que
-janela. Sem isso, o diagnóstico vira a execução de todas as tools. Se o pedido não
+frota, qual dimensão interessa (comunicação, bateria, áudio, pressão, testes, reinícios) e
+em que janela. Sem isso, o diagnóstico vira a execução de todas as tools. Se o pedido não
 disser a dimensão ("como está o logger X?"), comece por `logger_health` e aprofunde só
 o que ele apontar. Se a frota não estiver delimitada, use a empresa selecionada e declare.
 
@@ -21,7 +21,9 @@ bateria baixa ou saudáveis sobre o total instalado. Para contar em outro recort
 aplique o filtro com `limit=1` e leia `page.total`; não percorra a frota para contar.
 Para um aparelho, combine as dimensões necessárias de `logger_health`,
 `logger_performance_detail`, `logger_battery_curve`, `data_freshness` e
-`telemetry_quality`. Não execute todas para perguntas simples.
+`telemetry_quality`. Não execute todas para perguntas simples. Reinícios anormais (crash,
+brownout, watchdog) vêm de `query_data(dataset=boot_reports)`, só para admin interno Hydro;
+cruze com as outras tools pelo `logger_id` e pela mesma janela local.
 
 Leia [diagnostics.md](references/diagnostics.md) para hipóteses e sequências de diagnóstico;
 [statistics.md](references/statistics.md) para contagens, médias e percentuais da frota;

@@ -5,6 +5,16 @@ Todas as mudanças relevantes deste repositório. Formato baseado em
 A versão declarada é única: `python skills/collection.py check-version` confere
 `.claude-plugin/plugin.json`, `plugin.json` e `skills/collection.json`.
 
+## [Não lançado]
+
+### Adicionado
+
+- Reinícios anormais dos loggers (dataset `boot_reports` do `query_data`, só admin interno
+  Hydro): conceito `boot-report`, linha e hipóteses em `diagnostics.md`, caminho em
+  `workflows.md` e nota em `tools.json`. Correlação com bateria, telemetria e saúde pelo
+  `logger_id` e pela mesma janela local; `fw` é a versão que rodava, não o alvo da OTA.
+  Exige o servidor MCP com o dataset: fazer o deploy do MCP antes do release.
+
 ## [1.3.0] - 2026-11-26
 
 ### Adicionado

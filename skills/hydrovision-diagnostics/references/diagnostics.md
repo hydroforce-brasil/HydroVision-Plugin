@@ -14,6 +14,7 @@
 | Dado antigo | `data_freshness`; comparar captura, chegada, snapshot e atualização/tentativa de localização. |
 | Áudio/pressão ausente ou inválido | `telemetry_quality`, 1–31 dias locais completos; depois detalhe apenas dos casos relevantes. |
 | Conferência física | `logger_installation_images`; mostrar as fotos com legenda, separando aparência de desempenho medido. |
+| Reinícios anormais (crash, watchdog, brownout) | Só admin interno Hydro. `query_data(boot_reports)` com `mode=aggregate`, `metrics=[count, logger_count]` e `group_by` por `category`, `logger_id`, `fw` ou `day`; depois, os `logger_id` mais frequentes em `logger_battery_curve`, `telemetry_quality` ou `logger_health`, na mesma janela local. |
 
 ## Hipóteses e limites
 
@@ -29,6 +30,14 @@
   idade da apresentação REST.
 - Qualidade de observação não tem agenda histórica confiável: não calcule percentual
   de “coletas perdidas”. O recorte de loggers usa a alocação atual.
+- `boot_reports` conta relatórios, não falhas únicas: o relatório chega na conexão
+  seguinte e um reenvio vira linha repetida. Aparelhos afetados são `logger_count`.
+  `rtc_reload` e `ota_restart` são reinícios propositais depois de OTA, não defeito.
+- `fw` do relatório é a versão que rodava; `firmware_version` dos loggers é o alvo da
+  OTA. Não use um como denominador do outro sem declarar a diferença.
+- Reinícios e dias sem áudio/pressão ou queda de bateria no mesmo logger e janela
+  sugerem relação, sem provar causa. A tensão do relatório é em volts e a curva de
+  bateria em percentual: compare tendências, não valores.
 
 Uma recomendação deve apontar logger/ponto, evidência, hipótese e próxima verificação.
 Use limites e escores do domínio, sem criar limiares clínicos/operacionais arbitrários

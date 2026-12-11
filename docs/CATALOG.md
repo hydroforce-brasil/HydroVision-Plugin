@@ -48,6 +48,7 @@ As relações de projeção não autorizam juntar IDs do Accounts e do Vision po
 | Amostra de pressão | `pressure-sample` | `logger.PressureData` | Parcial | Telemetria de pressão, em bar nos campos pressure_bar; não leitura manual em mca. |
 | Resultado de teste funcional | `functional-test` | `logger.TestResult` | Parcial | Resultado de teste. Saúde considera o batch mais recente, não união de falhas históricas. |
 | Snapshot de desempenho | `performance-snapshot` | `logger.LoggerPerformanceSnapshot` | Parcial | Indicadores persistidos; ausência ou idade não certifica saúde/defeito. |
+| Relatório de boot anormal | `boot-report` | `logger.LoggerBootTelemetry` | Parcial | Relatório que o firmware envia na conexão seguinte a um boot anormal (crash, watchdog, brownout, perda de energia, reinício de OTA/RTC). Só admin interno Hydro consulta; rtc_reload e ota_restart são reinícios propositais, não defeito. |
 | Alerta acústico | `acoustic-alert` | `logger.LoggerAudioAlertStatus` | Parcial | Indício acústico atual; não equivale a vazamento confirmado. |
 | Vazamento | `leak` | `processing.Leak` | Parcial | Caso único vinculado a setor e opcionalmente a investigação. |
 | Situação do vazamento | `leak-situation` | `processing.LeakSituation` | Parcial | Evento do histórico; contagem de eventos pode repetir o mesmo vazamento. |
@@ -82,7 +83,7 @@ As relações de projeção não autorizam juntar IDs do Accounts e do Vision po
 | `get_context` | Empresas autorizadas, selecionada e datasets. | authorized context | cursor |
 | `resolve_entities` | Resolver nomes, endereços, MACs, códigos e IDs. | current or explicit authorized company_ids per schema | cursor |
 | `describe_data` | Campos, filtros, métricas, unidades e limites reais. | public catalog | none |
-| `query_data` | Selecionar e contar registros de oito datasets; agregar vazamentos (soma, média, mediana) e contar loggers e investigações por grupo. | explicit company_ids | cursor |
+| `query_data` | Selecionar e contar registros de nove datasets; agregar vazamentos (soma, média, mediana) e contar loggers, investigações e reinícios anormais por grupo. | explicit company_ids | cursor |
 | `leak_search` | Atalho de compatibilidade para query_data(leaks). | explicit company_ids | cursor |
 | `repair_backlog` | Estoque atual confirmado/impedido e cobertura da vazão estimada. | explicit company_ids | cursor |
 | `compare_metrics` | Comparar métricas de vazamentos em dois recortes explícitos. | company_ids in each cohort | none |

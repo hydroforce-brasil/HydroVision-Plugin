@@ -67,7 +67,7 @@ class CollectionTests(unittest.TestCase):
     def test_catalog_matches_all_tools_and_inherited_performance_fields(self):
         collection.validate_sources()
         datasets = collection.source_datasets()
-        self.assertEqual(len(datasets), 8)
+        self.assertEqual(len(datasets), 9)
         self.assertIn("snapshot_computed_at", datasets["logger_performance"])
         self.assertTrue(datasets["loggers"] <= datasets["logger_performance"])
 
