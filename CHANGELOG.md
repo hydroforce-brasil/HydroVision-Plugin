@@ -5,7 +5,7 @@ Todas as mudanças relevantes deste repositório. Formato baseado em
 A versão declarada é única: `python skills/collection.py check-version` confere
 `.claude-plugin/plugin.json`, `plugin.json` e `skills/collection.json`.
 
-## [Não lançado]
+## [1.4.0] - 2026-12-11
 
 ### Adicionado
 
@@ -111,6 +111,7 @@ A versão declarada é única: `python skills/collection.py check-version` confe
 
 - Primeira skill de análise e pacotes Claude/ChatGPT.
 
+[1.4.0]: https://github.com/hydroforce-brasil/HydroVision-Plugin/releases/tag/v1.4.0
 [1.3.0]: https://github.com/hydroforce-brasil/HydroVision-Plugin/releases/tag/v1.3.0
 [1.2.1]: https://github.com/hydroforce-brasil/HydroVision-Plugin/releases/tag/v1.2.1
 [1.2.0]: https://github.com/hydroforce-brasil/HydroVision-Plugin/releases/tag/v1.2.0
